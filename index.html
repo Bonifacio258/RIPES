@@ -7,22 +7,9 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
-    <style>
-        /* Carrossel de notícias */
-        .noticia-slide { display: none; animation: fadeSlide 0.6s ease; }
-        .noticia-slide.ativo { display: block; }
-        @keyframes fadeSlide {
-            from { opacity: 0; transform: translateX(30px); }
-            to   { opacity: 1; transform: translateX(0); }
-        }
-        /* Indicadores do carrossel */
-        .dot { width:8px; height:8px; border-radius:50%; background:#ccc; cursor:pointer; transition:.3s; }
-        .dot.ativo { background:#6D1F26; transform:scale(1.3); }
-    </style>
 </head>
 <body class="bg-[#F8F9FA]">
 
-    <!-- Barra Gov.br -->
     <div class="bg-[#071D41] text-white text-[10px] py-1 px-6 flex justify-between font-bold uppercase">
         <a href="https://gov.br" target="_blank">Brasil</a>
         <div class="flex gap-4 opacity-70">
@@ -30,99 +17,47 @@
         </div>
     </div>
 
-    <!-- Cabeçalho -->
     <header class="bg-white border-b py-5 sticky top-0 z-[200]">
         <div class="container mx-auto px-6 flex justify-between items-center">
-
-            <!-- Logos esquerda -->
             <div class="flex items-center gap-6">
-                <img src="Marca-RIPES-1024x341.jpg" class="h-14 cursor-pointer" onclick="voltarInicio()">
+                <img src="Marca-RIPES-1024x341.jpg" class="h-14 cursor-pointer" onclick="window.location.reload()">
                 <div class="h-10 w-px bg-gray-200"></div>
-                <img src="Logo_Unilab.png" class="h-9">
+                <img src="Logo Unilab.png" class="h-9">
             </div>
+            
+            <div class="flex items-center gap-4">
+                <div class="relative flex items-center bg-gray-100 rounded-full px-4 py-2 border focus-within:border-[#6D1F26]">
+                    <i class="fas fa-search text-gray-400 mr-2 cursor-pointer" onclick="executarPesquisa(document.getElementById('input-busca').value)"></i>
+                    <input type="text" id="input-busca" placeholder="Pesquisar no Portal..." class="bg-transparent outline-none text-sm w-48 lg:w-64">
+                </div>
 
-            <!-- Botão três pontos -->
-            <div class="relative" id="menu-tres-pontos">
-                <button onclick="toggleMenuTresPontos()"
-                        class="w-10 h-10 rounded-full bg-gray-50 border-2 flex items-center justify-center text-gray-500 hover:bg-[#6D1F26] hover:text-white hover:border-[#6D1F26] transition-all text-lg font-black leading-none select-none">
-                    ···
-                </button>
-
-                <!-- Painel dropdown -->
-                <div id="painel-tres-pontos"
-                     class="hidden absolute right-0 mt-3 w-80 bg-white shadow-2xl rounded-2xl border border-gray-100 z-[300] p-5 space-y-5">
-
-                    <!-- Pesquisa -->
-                    <div>
-                        <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-2">Pesquisar</p>
-                        <div class="flex items-center bg-gray-100 rounded-full px-4 py-2 border focus-within:border-[#6D1F26]">
-                            <i class="fas fa-search text-gray-400 mr-2 cursor-pointer"
-                               onclick="executarPesquisa(document.getElementById('input-busca').value); fecharMenuTresPontos()"></i>
-                            <input type="text" id="input-busca" placeholder="Pesquisar no Portal…"
-                                   class="bg-transparent outline-none text-sm w-full"
-                                   onkeydown="if(event.key==='Enter'){executarPesquisa(this.value);fecharMenuTresPontos();}">
-                        </div>
+                <div class="relative group">
+                    <button class="w-10 h-10 rounded-full bg-gray-50 border flex items-center justify-center text-[#6D1F26] hover:bg-[#6D1F26] hover:text-white transition">
+                        <i class="fas fa-universal-access text-xl"></i>
+                    </button>
+                    <div class="absolute right-0 mt-2 w-48 bg-white shadow-2xl rounded-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all border p-2">
+                        <button onclick="toggleContrast()" class="w-full text-left p-3 text-xs font-bold hover:bg-gray-100 flex items-center gap-2 rounded"><i class="fas fa-adjust"></i> ALTO CONTRASTE</button>
+                        <button onclick="window.print()" class="w-full text-left p-3 text-xs font-bold hover:bg-gray-100 flex items-center gap-2 rounded"><i class="fas fa-print"></i> IMPRIMIR</button>
                     </div>
-
-                    <!-- Acessibilidade -->
-                    <div>
-                        <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-2">Acessibilidade</p>
-                        <div class="space-y-1">
-                            <button onclick="toggleContrast()"
-                                    class="w-full text-left px-3 py-2 text-sm font-semibold hover:bg-gray-100 flex items-center gap-3 rounded-lg transition">
-                                <i class="fas fa-adjust text-[#6D1F26] w-4"></i> Alto Contraste
-                            </button>
-                            <button onclick="window.print()"
-                                    class="w-full text-left px-3 py-2 text-sm font-semibold hover:bg-gray-100 flex items-center gap-3 rounded-lg transition">
-                                <i class="fas fa-print text-[#6D1F26] w-4"></i> Imprimir
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Parceiros -->
-                    <div>
-                        <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-3">Parceiros</p>
-                        <div class="flex items-center gap-3">
-                            <a href="http://www.abc.gov.br/" target="_blank"
-                               class="flex-1 flex items-center justify-center p-2 rounded-xl border hover:border-[#6D1F26] transition">
-                                <img src="logo_ABC_OFICIAL1-300x165.jpg" class="h-8">
-                            </a>
-                            <a href="https://www.cplp.org/" target="_blank"
-                               class="flex-1 flex items-center justify-center p-2 rounded-xl border hover:border-[#6D1F26] transition">
-                                <img src="CPLP-300x145.jpg" class="h-8">
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="border-t pt-3">
-                        <a href="https://unilab.edu.br/acesso-a-informacao/" target="_blank"
-                           class="text-xs text-gray-400 hover:text-[#6D1F26] flex items-center gap-2 transition">
-                            <i class="fas fa-external-link-alt"></i> Acesso à Informação
-                        </a>
-                    </div>
+                </div>
+                
+                <div class="flex gap-4 border-l pl-4">
+                    <a href="http://www.abc.gov.br/" target="_blank"><img src="logo_ABC_OFICIAL1-300x165.jpg" class="h-8 grayscale hover:grayscale-0 transition"></a>
+                    <a href="https://www.cplp.org/" target="_blank"><img src="CPLP-300x145.jpg" class="h-8 grayscale hover:grayscale-0 transition"></a>
                 </div>
             </div>
         </div>
     </header>
 
-    <!-- Menu de navegação -->
     <nav class="bg-[#6D1F26] shadow-lg sticky top-[95px] z-[150]">
         <div class="container mx-auto px-6 flex items-stretch">
             <button class="nav-btn active" onclick="navegar('PROJETO', this)">Institucional</button>
             <button class="nav-btn" onclick="navegar('ESTRATEGIAS', this)">Estratégias</button>
-
+            
             <div class="group relative flex items-stretch">
-                <button class="nav-btn flex items-center gap-2">
-                    Rede de Instituições <i class="fas fa-chevron-down text-[10px]"></i>
-                </button>
-                <div class="absolute left-0 top-full w-[650px] bg-white shadow-2xl border-t-4 border-[#6D1F26]
-                            opacity-0 invisible group-hover:opacity-100 group-hover:visible
-                            transition-all p-8 z-[160] rounded-b-xl">
-                    <div class="grid grid-cols-3 gap-3" id="lista-instituicoes-dropdown">
-                        <p class="text-gray-400 text-sm col-span-3 text-center py-4">
-                            <i class="fas fa-spinner fa-spin mr-2"></i>Carregando…
-                        </p>
-                    </div>
+                <button class="nav-btn flex items-center gap-2">Rede de Instituições <i class="fas fa-chevron-down text-[10px]"></i></button>
+                <div class="absolute left-0 top-full w-[650px] bg-white shadow-2xl border-t-4 border-[#6D1F26] opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all p-8 z-[160] rounded-b-xl">
+                    <div class="grid grid-cols-3 gap-3" id="lista-instituicoes-dropdown"></div>
                 </div>
             </div>
 
@@ -131,68 +66,27 @@
         </div>
     </nav>
 
-    <!-- Área principal -->
     <main class="container mx-auto px-6 py-12">
-        <section id="main-display"
-                 class="bg-white shadow-xl rounded-2xl min-h-[550px] border border-gray-100 overflow-hidden">
-
-            <!-- TELA INICIAL — só aparece no início -->
-            <div id="tela-inicio">
-
-                <!-- Hero RIPES -->
-                <div class="relative flex flex-col items-center justify-center py-20 px-12 text-center"
-                     style="background: linear-gradient(135deg, #fff 60%, #fdf0f1 100%);">
-                    <img src="Marca-RIPES-1024x341.jpg" class="w-full max-w-lg mb-8 drop-shadow-sm">
-                    <p class="text-gray-500 text-sm max-w-xl leading-relaxed">
-                        Rede de Instituições Públicas de Educação Superior da Comunidade dos Países de Língua Portuguesa
-                    </p>
-                    <div class="flex gap-3 mt-6">
-                        <span class="px-3 py-1 bg-[#6D1F26]/10 text-[#6D1F26] text-xs font-bold rounded-full">10 Instituições</span>
-                        <span class="px-3 py-1 bg-[#6D1F26]/10 text-[#6D1F26] text-xs font-bold rounded-full">8 Países</span>
-                        <span class="px-3 py-1 bg-[#6D1F26]/10 text-[#6D1F26] text-xs font-bold rounded-full">CPLP</span>
-                    </div>
-                </div>
-
-                <!-- Carrossel de Notícias -->
-                <div class="border-t border-gray-100 bg-gray-50 px-12 py-8">
-                    <div class="flex items-center justify-between mb-4">
-                        <h3 class="text-xs font-black text-[#6D1F26] uppercase tracking-widest flex items-center gap-2">
-                            <i class="fas fa-newspaper"></i> Últimas Notícias
-                        </h3>
-                        <button onclick="mostrarComunicacao(null)"
-                                class="text-xs text-[#6D1F26] hover:underline font-semibold">
-                            Ver todas →
-                        </button>
-                    </div>
-
-                    <!-- Slides -->
-                    <div id="carrossel-noticias" class="relative min-h-[100px]">
-                        <div class="text-center py-6 text-gray-400 text-sm">
-                            <i class="fas fa-spinner fa-spin mr-2"></i>Carregando notícias…
-                        </div>
-                    </div>
-
-                    <!-- Indicadores -->
-                    <div id="carrossel-dots" class="flex gap-2 justify-center mt-4"></div>
-                </div>
-
+        <section id="main-display" class="bg-white shadow-xl rounded-2xl p-12 min-h-[550px] border border-gray-100">
+            <div class="text-center py-20 opacity-30">
+                <img src="Marca-RIPES-1024x341.jpg" class="w-full max-w-sm mx-auto mb-4 grayscale">
+                <h2 class="text-xl font-bold uppercase tracking-widest">Portal de Integração</h2>
             </div>
-            <!-- FIM TELA INICIAL -->
-
         </section>
     </main>
 
-    <!-- Rodapé -->
     <footer class="bg-[#510E16] text-white py-12 mt-12 border-t-4 border-[#6D1F26]">
         <div class="container mx-auto px-6">
             <div class="grid grid-cols-1 md:grid-cols-3 gap-10 items-start">
+                
                 <div class="space-y-4">
-                    <img src="Logo_Unilab.png" class="h-10 brightness-0 invert opacity-80" alt="Logo UNILAB">
+                    <img src="Logo Unilab.png" class="h-10 brightness-0 invert opacity-80" alt="Logo UNILAB">
                     <p class="text-xs leading-relaxed opacity-70 italic">
                         Rede Integrada de Pesquisa e Extensão em Sistemas (RIPES).<br>
                         Comprometidos com a integração acadêmica da Lusofonia.
                     </p>
                 </div>
+
                 <div>
                     <h4 class="font-bold text-sm uppercase mb-4 tracking-widest border-b border-white/20 pb-2">Localização</h4>
                     <address class="text-xs not-italic space-y-2 opacity-70">
@@ -201,11 +95,12 @@
                         <p>CEP: 62785-000 – Acarape – CE – Brasil</p>
                     </address>
                 </div>
+
                 <div>
                     <h4 class="font-bold text-sm uppercase mb-4 tracking-widest border-b border-white/20 pb-2">Contacto</h4>
                     <div class="text-xs space-y-2 opacity-70">
                         <p><i class="fas fa-phone mr-2"></i> +55 (85) 3332.1052</p>
-                        <p><i class="fas fa-envelope mr-2"></i> ripes@unilab.edu.br</p>
+                        <p><i class="fas fa-envelope mr-2"></i> comunicacao@cplp.org</p>
                         <div class="flex gap-4 mt-4 text-lg">
                             <a href="#" class="hover:text-white transition"><i class="fab fa-facebook"></i></a>
                             <a href="#" class="hover:text-white transition"><i class="fab fa-instagram"></i></a>
@@ -213,7 +108,9 @@
                         </div>
                     </div>
                 </div>
+
             </div>
+
             <div class="mt-12 pt-8 border-t border-white/10 text-center">
                 <p class="text-[10px] font-medium tracking-[3px] uppercase opacity-40">
                     DTI RIPES © 2026 | Desenvolvido por Bonifácio Arlindo Mbuana
@@ -222,13 +119,21 @@
         </div>
     </footer>
 
-    <!-- VLibras -->
-    <div vw class="enabled">
-        <div vw-access-button class="active"></div>
-        <div vw-plugin-wrapper><div vp></div></div>
-    </div>
+    <div vw class="enabled"><div vw-access-button class="active"></div><div vw-plugin-wrapper><div vp></div></div></div>
     <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
     <script>new window.VLibras.Widget('https://vlibras.gov.br/app');</script>
     <script src="scripts.js"></script>
-</body>
+
+    <div vw class="enabled">
+        <div vw-access-button class="active"></div>
+        <div vw-plugin-wrapper>
+            <div vp></div>
+        </div>
+    </div>
+    
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+    <script>
+        new window.VLibras.Widget('https://vlibras.gov.br/app');
+    </script>
+    <script src="scripts.js"></script> </body>
 </html>
