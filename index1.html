@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal RIPES | UNILAB</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        /* ── Barra gov.br ── */
+        .govbar { background:#071D41; color:#fff; font-size:10px; padding:4px 24px; display:flex; justify-content:space-between; font-weight:700; text-transform:uppercase; }
+        .govbar a { color:#fff; text-decoration:none; opacity:.8; }
+        .govbar a:hover { opacity:1; }
+
+        /* ── Header vermelho ── */
+        .site-header {
+            background: linear-gradient(160deg, #7a1a22 0%, #6D1F26 40%, #510e16 100%);
+            padding: 18px 0 0 0;
+            position: sticky; top: 0; z-index: 200;
+        }
+        .header-top { display:flex; align-items:center; justify-content:space-between; padding:0 40px 18px; flex-wrap:wrap; gap:12px; }
+
+        /* Logo central */
+        .header-logo { display:flex; flex-direction:column; align-items:center; }
+        .header-logo img { height:70px; filter:brightness(0) invert(1); }
+
+        /* Ícones direita */
+        .header-icons { display:flex; align-items:center; gap:10px; }
+        .header-icons button, .header-icons a {
+            width:36px; height:36px; border-radius:50%; border:1px solid rgba(255,255,255,.3);
+            display:flex; align-items:center; justify-content:center;
+            color:#fff; background:transparent; cursor:pointer; transition:.2s; text-decoration:none;
+            font-size:14px;
+        }
+        .header-icons button:hover, .header-icons a:hover { background:rgba(255,255,255,.15); }
+
+        /* Busca */
+        .header-search { display:flex; align-items:center; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.25); border-radius:6px; overflow:hidden; }
+        .header-search input { background:transparent; border:none; outline:none; color:#fff; padding:8px 14px; font-size:13px; width:220px; }
+        .header-search input::placeholder { color:rgba(255,255,255,.6); }
+        .header-search button { background:rgba(255,255,255,.2); border:none; color:#fff; padding:8px 14px; cursor:pointer; transition:.2s; }
+        .header-search button:hover { background:rgba(255,255,255,.35); }
+
+        /* Redes sociais */
+        .social-bar { display:flex; gap:14px; align-items:center; }
+        .social-bar a { color:rgba(255,255,255,.8); font-size:18px; transition:.2s; text-decoration:none; }
+        .social-bar a:hover { color:#fff; transform:scale(1.15); }
+
+        /* Parceiros (esquerda) */
+        .header-parceiros { display:flex; flex-direction:column; gap:6px; align-items:flex-start; }
+        .header-parceiros img { height:28px; filter:brightness(0) invert(1); opacity:.75; transition:.2s; }
+        .header-parceiros img:hover { opacity:1; }
+
+        /* ── Nav ── */
+        .site-nav { background:rgba(0,0,0,.25); border-top:1px solid rgba(255,255,255,.1); }
+        .site-nav ul { display:flex; list-style:none; justify-content:center; padding:0 40px; }
+        .site-nav ul li { position:relative; }
+        .site-nav ul li a, .site-nav ul li button {
+            display:block; padding:14px 20px; color:rgba(255,255,255,.9);
+            font-size:13px; font-weight:600; text-decoration:none; background:transparent; border:none;
+            cursor:pointer; transition:.2s; white-space:nowrap; letter-spacing:.03em;
+        }
+        .site-nav ul li a:hover, .site-nav ul li button:hover,
+        .site-nav ul li a.active, .site-nav ul li button.active {
+            color:#fff; background:rgba(255,255,255,.12);
+        }
+        /* Dropdown nav */
+        .nav-dropdown { position:absolute; left:0; top:100%; width:600px; background:#fff; box-shadow:0 8px 32px rgba(0,0,0,.15); border-top:3px solid #6D1F26; display:none; padding:24px; z-index:300; border-radius:0 0 12px 12px; }
+        .site-nav ul li:hover .nav-dropdown { display:block; }
+        .nav-dropdown-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+        .nav-dropdown-item { display:flex; flex-direction:column; padding:10px; border:1px solid #eee; border-radius:8px; text-decoration:none; transition:.2s; }
+        .nav-dropdown-item:hover { border-color:#6D1F26; background:#fdf0f1; }
+        .nav-dropdown-item .sigla { font-size:11px; font-weight:900; color:#6D1F26; text-transform:uppercase; }
+        .nav-dropdown-item .nome { font-size:11px; color:#555; margin-top:2px; }
+        .nav-dropdown-item .pais { font-size:10px; color:#aaa; margin-top:2px; }
+
+        /* ── Carrossel principal ── */
+        .carrossel-wrap { position:relative; width:100%; height:460px; overflow:hidden; background:#1a0a0c; }
+        .carrossel-slide { position:absolute; inset:0; opacity:0; transition:opacity .8s ease; display:flex; align-items:center; }
+        .carrossel-slide.ativo { opacity:1; }
+        .carrossel-slide .bg-img { position:absolute; inset:0; background-size:cover; background-position:center; filter:brightness(.45); }
+        .carrossel-slide .conteudo { position:relative; z-index:2; padding:0 60px; max-width:600px; margin-left:auto; color:#fff; text-align:right; }
+        .carrossel-slide .conteudo h2 { font-size:24px; font-weight:800; line-height:1.3; text-shadow:0 2px 8px rgba(0,0,0,.5); }
+        .carrossel-slide .conteudo p { font-size:13px; opacity:.8; margin-top:10px; line-height:1.6; }
+        .carrossel-slide .conteudo .data { font-size:11px; opacity:.6; margin-top:6px; }
+
+        /* Setas */
+        .carrossel-btn {
+            position:absolute; top:50%; transform:translateY(-50%); z-index:10;
+            width:40px; height:40px; border-radius:50%; background:rgba(255,255,255,.15);
+            border:1px solid rgba(255,255,255,.3); color:#fff; font-size:16px;
+            cursor:pointer; transition:.2s; display:flex; align-items:center; justify-content:center;
+        }
+        .carrossel-btn:hover { background:rgba(255,255,255,.3); }
+        .carrossel-btn.prev { left:20px; }
+        .carrossel-btn.next { right:20px; }
+
+        /* Pause */
+        .carrossel-pause {
+            position:absolute; bottom:16px; right:16px; z-index:10;
+            background:rgba(255,255,255,.15); border:1px solid rgba(255,255,255,.3);
+            color:#fff; width:32px; height:32px; border-radius:50%; cursor:pointer;
+            display:flex; align-items:center; justify-content:center; font-size:12px; transition:.2s;
+        }
+        .carrossel-pause:hover { background:rgba(255,255,255,.3); }
+
+        /* Dots */
+        .carrossel-dots { position:absolute; bottom:20px; left:50%; transform:translateX(-50%); display:flex; gap:8px; z-index:10; }
+        .carrossel-dot { width:10px; height:10px; border-radius:50%; background:rgba(255,255,255,.4); cursor:pointer; transition:.3s; border:none; }
+        .carrossel-dot.ativo { background:#fff; transform:scale(1.3); }
+
+        /* Faixa colorida (igual UNILAB) */
+        .faixa-colorida { height:8px; background:linear-gradient(90deg,#e63946,#f4a261,#2a9d8f,#457b9d,#e9c46a,#e63946,#6D1F26); }
+
+        /* ── Área de conteúdo ── */
+        #main-display { min-height:300px; }
+        .conteudo-inner { padding:48px; }
+        .page-title { font-size:28px; font-weight:900; color:#6D1F26; margin-bottom:24px; border-left:8px solid #6D1F26; padding-left:16px; text-transform:uppercase; font-style:italic; }
+
+        /* ── Nav btn (compatibilidade) ── */
+        .nav-btn { display:block; padding:14px 20px; color:rgba(255,255,255,.9); font-size:13px; font-weight:600; background:transparent; border:none; cursor:pointer; transition:.2s; white-space:nowrap; letter-spacing:.03em; }
+        .nav-btn:hover, .nav-btn.active { color:#fff; background:rgba(255,255,255,.12); }
+
+        /* ── Footer ── */
+        .site-footer { background:#510E16; color:#fff; padding:48px 0 24px; border-top:4px solid #6D1F26; margin-top:0; }
+        .footer-inner { max-width:1200px; margin:0 auto; padding:0 40px; display:grid; grid-template-columns:repeat(3,1fr); gap:40px; }
+        .footer-title { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.1em; border-bottom:1px solid rgba(255,255,255,.15); padding-bottom:8px; margin-bottom:16px; }
+        .footer-text { font-size:11px; opacity:.65; line-height:1.8; }
+        .footer-bottom { text-align:center; margin-top:40px; padding-top:24px; border-top:1px solid rgba(255,255,255,.1); font-size:10px; letter-spacing:.2em; text-transform:uppercase; opacity:.35; }
+
+        /* Alto contraste */
+        .high-contrast { filter:contrast(150%) grayscale(100%); }
+    </style>
+</head>
+<body class="bg-[#F8F9FA]">
+
+    <!-- Barra gov.br -->
+    <div class="govbar">
+        <a href="https://gov.br" target="_blank">gov.br</a>
+        <div style="display:flex;gap:16px;">
+            <a href="https://unilab.edu.br/acesso-a-informacao/" target="_blank">Acesso à Informação</a>
+            <a href="#" target="_blank">Participe</a>
+            <a href="#" target="_blank">Legislação</a>
+        </div>
+    </div>
+
+    <!-- Header vermelho (estilo UNILAB) -->
+    <div class="site-header">
+        <div class="header-top">
+
+            <!-- Esquerda: parceiros -->
+            <div class="header-parceiros">
+                <a href="http://www.abc.gov.br/" target="_blank"><img src="logo_ABC_OFICIAL1-300x165.jpg" title="ABC"></a>
+                <a href="https://www.cplp.org/" target="_blank"><img src="CPLP-300x145.jpg" title="CPLP"></a>
+            </div>
+
+            <!-- Centro: logo RIPES + UNILAB -->
+            <div class="header-logo" style="cursor:pointer;" onclick="voltarInicio()">
+                <img src="Marca-RIPES-1024x341.jpg" style="height:64px;filter:brightness(0) invert(1);margin-bottom:4px;">
+                <img src="Logo Unilab.png" style="height:32px;filter:brightness(0) invert(1);opacity:.85;">
+            </div>
+
+            <!-- Direita: busca + ícones + redes -->
+            <div style="display:flex;flex-direction:column;align-items:flex-end;gap:12px;">
+                <!-- Ícones + busca -->
+                <div style="display:flex;align-items:center;gap:8px;">
+                    <div class="header-icons">
+                        <button onclick="toggleContrast()" title="Alto Contraste"><i class="fas fa-adjust"></i></button>
+                        <button onclick="window.print()" title="Imprimir"><i class="fas fa-print"></i></button>
+                        <!-- três pontos -->
+                        <div style="position:relative;" id="menu-tres-pontos">
+                            <button onclick="toggleMenuTresPontos()" title="Mais opções" style="font-weight:900;font-size:16px;letter-spacing:-1px;">···</button>
+                            <div id="painel-tres-pontos" style="display:none;position:absolute;right:0;top:44px;width:240px;background:#fff;box-shadow:0 8px 32px rgba(0,0,0,.18);border-radius:12px;border:1px solid #eee;z-index:400;padding:16px;">
+                                <a href="https://unilab.edu.br/acesso-a-informacao/" target="_blank" style="display:flex;align-items:center;gap:8px;padding:8px;font-size:12px;color:#333;text-decoration:none;border-radius:6px;" onmouseover="this.style.background='#f5f5f5'" onmouseout="this.style.background='transparent'">
+                                    <i class="fas fa-external-link-alt" style="color:#6D1F26;"></i> Acesso à Informação
+                                </a>
+                                <a href="http://www.abc.gov.br/" target="_blank" style="display:flex;align-items:center;gap:8px;padding:8px;font-size:12px;color:#333;text-decoration:none;border-radius:6px;" onmouseover="this.style.background='#f5f5f5'" onmouseout="this.style.background='transparent'">
+                                    <i class="fas fa-link" style="color:#6D1F26;"></i> Agência Brasileira de Cooperação
+                                </a>
+                                <a href="https://www.cplp.org/" target="_blank" style="display:flex;align-items:center;gap:8px;padding:8px;font-size:12px;color:#333;text-decoration:none;border-radius:6px;" onmouseover="this.style.background='#f5f5f5'" onmouseout="this.style.background='transparent'">
+                                    <i class="fas fa-link" style="color:#6D1F26;"></i> CPLP
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="header-search">
+                        <input type="text" id="input-busca" placeholder="O que você procura?"
+                               onkeydown="if(event.key==='Enter') executarPesquisa(this.value)">
+                        <button onclick="executarPesquisa(document.getElementById('input-busca').value)">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </div>
+                <!-- Redes sociais -->
+                <div class="social-bar">
+                    <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" title="Facebook"><i class="fab fa-facebook"></i></a>
+                    <a href="#" title="YouTube"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Nav -->
+        <div class="site-nav">
+            <ul>
+                <li><button class="nav-btn active" onclick="navegar('PROJETO', this)">Institucional</button></li>
+                <li><button class="nav-btn" onclick="navegar('ESTRATEGIAS', this)">Estratégias</button></li>
+                <li>
+                    <button class="nav-btn" style="display:flex;align-items:center;gap:6px;">
+                        Rede de Instituições <i class="fas fa-chevron-down" style="font-size:10px;"></i>
+                    </button>
+                    <div class="nav-dropdown">
+                        <div class="nav-dropdown-grid" id="lista-instituicoes-dropdown">
+                            <p style="color:#aaa;font-size:12px;grid-column:1/-1;text-align:center;padding:12px;">
+                                <i class="fas fa-spinner fa-spin"></i> Carregando…
+                            </p>
+                        </div>
+                    </div>
+                </li>
+                <li><button class="nav-btn" onclick="mostrarComunicacao(this)">Comunicação</button></li>
+                <li><button class="nav-btn" onclick="navegar('CONTATO', this)">Contatos</button></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Faixa colorida -->
+    <div class="faixa-colorida"></div>
+
+    <!-- Carrossel principal -->
+    <div class="carrossel-wrap" id="carrossel-wrap">
+        <div id="carrossel-slides"></div>
+
+        <button class="carrossel-btn prev" onclick="moverCarrossel(-1)"><i class="fas fa-chevron-left"></i></button>
+        <button class="carrossel-btn next" onclick="moverCarrossel(1)"><i class="fas fa-chevron-right"></i></button>
+        <button class="carrossel-pause" id="btn-pause" onclick="togglePause()" title="Pausar"><i class="fas fa-pause"></i></button>
+        <div class="carrossel-dots" id="carrossel-dots"></div>
+    </div>
+
+    <!-- Área de conteúdo dinâmico -->
+    <div id="main-display"></div>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div>
+                <img src="Logo Unilab.png" style="height:36px;filter:brightness(0) invert(1);opacity:.75;margin-bottom:12px;">
+                <p class="footer-text">Rede de Instituições Públicas de Educação Superior (RIPES).<br>Comprometidos com a integração acadêmica da Lusofonia.</p>
+            </div>
+            <div>
+                <p class="footer-title">Localização</p>
+                <p class="footer-text">
+                    <i class="fas fa-map-marker-alt" style="margin-right:6px;"></i> Campus dos Palmares<br>
+                    Rodovia CE 060 – Km51, nº 122<br>
+                    CEP: 62785-000 – Acarape – CE – Brasil
+                </p>
+            </div>
+            <div>
+                <p class="footer-title">Contacto</p>
+                <p class="footer-text">
+                    <i class="fas fa-phone" style="margin-right:6px;"></i> +55 (85) 3332.1052<br>
+                    <i class="fas fa-envelope" style="margin-right:6px;"></i> ripes@unilab.edu.br
+                </p>
+                <div style="display:flex;gap:14px;margin-top:12px;font-size:18px;">
+                    <a href="#" style="color:rgba(255,255,255,.7);transition:.2s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,.7)'"><i class="fab fa-facebook"></i></a>
+                    <a href="#" style="color:rgba(255,255,255,.7);transition:.2s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,.7)'"><i class="fab fa-instagram"></i></a>
+                    <a href="#" style="color:rgba(255,255,255,.7);transition:.2s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,.7)'"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">DTI RIPES © 2026 | Desenvolvido por Bonifácio Arlindo Mbuana</div>
+    </footer>
+
+    <div vw class="enabled"><div vw-access-button class="active"></div><div vw-plugin-wrapper><div vp></div></div></div>
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+    <script>new window.VLibras.Widget('https://vlibras.gov.br/app');</script>
+    <script src="scripts.js"></script>
+</body>
+</html>

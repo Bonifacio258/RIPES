@@ -1,0 +1,46 @@
+/* --- ESTILO DOS BOTÕES DO MENU (O QUE VOCÊ CIRCULOU) --- */
+.nav-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 24px;         /* Espaçamento lateral interno */
+    height: 60px;            /* Altura fixa para alinhar com o container */
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.875rem;     /* 14px */
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    transition: all 0.3s ease;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    white-space: nowrap;     /* Impede que o texto quebre em duas linhas */
+}
+
+.nav-btn:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: white;
+}
+
+.nav-btn.active {
+    background-color: rgba(0, 0, 0, 0.2);
+    color: white;
+    box-shadow: inset 0 -4px 0 white; /* Linha branca no fundo do botão ativo */
+}
+
+/* --- AJUSTE DO DROPDOWN (REDE DE INSTITUIÇÕES) --- */
+/* Garante que o dropdown de 650px não quebre o layout em telas menores */
+@media (max-width: 1024px) {
+    .group .absolute {
+        width: 90vw;
+        left: 5vw;
+        grid-template-cols: 1fr;
+    }
+}
+
+/* --- CONFIGURAÇÕES DE ACESSIBILIDADE --- */
+.high-contrast {
+    filter: contrast(150%) grayscale(100%);
+    background: black !important;
+    color: yellow !important;
+}

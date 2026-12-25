@@ -1,0 +1,9 @@
+# Query: joão da sil
+# ContextLines: 1
+
+1 result - 1 file
+
+D:\Kukula\Kukula.html:
+  413                <label>Nome Corporativo / Completo</label>
+  414:               <input type="text" placeholder="Ex: B" required />
+  415              </div>
